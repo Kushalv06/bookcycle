@@ -1,0 +1,7 @@
+node_modules/
+backend/data/
+.env
+.idea/
+*.log
+*.apk
+.DS_Store
