@@ -23,6 +23,14 @@ export default function ProfileScreen({ navigation }) {
         style={{ marginTop: 20 }}
       />
 
+      {user.isAdmin ? (
+        <Button
+          title="🛡️ Admin Dispute Panel"
+          onPress={() => navigation.navigate('AdminDisputes')}
+          style={{ marginTop: 12, backgroundColor: colors.primaryDark }}
+        />
+      ) : null}
+
       <View style={styles.sdg}>
         <Text style={styles.sdgTitle}>Why BookCycle?</Text>
         <Text style={styles.sdgText}>

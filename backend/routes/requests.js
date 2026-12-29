@@ -112,4 +112,23 @@ router.put('/:id', (req, res) => {
   res.json(describe(db, request));
 });
 
+// POST /api/requests/:id/dispute  -> report issue with swap
+router.post('/:id/dispute', (req, res) => {
+  const { reason } = req.body;
+  const db = load();
+  const request = db.requests.find((r) => r.id === req.params.id);
+  if (!request) return res.status(404).json({ message: 'Request not found' });
+  if (request.fromUserId !== req.user.id && request.toUserId !== req.user.id) {
+    return res.status(403).json({ message: 'Unauthorized' });
+  }
+
+  request.status = 'disputed';
+  request.disputeReason = reason || 'Issue reported by user';
+  request.disputedByUserId = req.user.id;
+  request.disputedAt = new Date().toISOString();
+
+  save(db);
+  res.json(describe(db, request));
+});
+
 module.exports = router;

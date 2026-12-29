@@ -8,9 +8,9 @@ const { wallet } = require('./services/wallet');
 function runSeed() {
   const db = empty();
 
-  function addUser(name, email, city, wants) {
+  function addUser(name, email, city, wants, isAdmin = false) {
     const salt = newSalt();
-    const user = { id: newId(), name, email, city, salt, passwordHash: hash('1234', salt), token: newToken(), wants };
+    const user = { id: newId(), name, email, city, salt, passwordHash: hash('1234', salt), token: newToken(), wants, isAdmin };
     wallet(user);
     db.users.push(user);
     return user;
@@ -19,6 +19,7 @@ function runSeed() {
   const asha = addUser('Asha', 'asha@demo.com', 'Bengaluru', ['Operating Systems']);
   const ravi = addUser('Ravi', 'ravi@demo.com', 'Bengaluru', ['Data Structures']);
   const meera = addUser('Meera', 'meera@demo.com', 'Bengaluru', []);
+  const admin = addUser('Admin Moderator', 'admin@demo.com', 'Bengaluru', [], true);
 
   function swapBook(owner, title, author, category) {
     db.books.push({

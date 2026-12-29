@@ -68,4 +68,13 @@ export const api = {
   // want list
   getWants: () => request('/wants'),
   saveWants: (wants) => request('/wants', 'PUT', { wants }),
+
+  // disputes & admin
+  disputeRequest: (id, reason) => request('/requests/' + id + '/dispute', 'POST', { reason }),
+  disputeLoan: (id, reason) => request('/loans/' + id + '/dispute', 'POST', { reason }),
+  getAdminDisputes: () => request('/admin/disputes'),
+  resolveAdminRequestDispute: (id, action) =>
+    request('/admin/disputes/requests/' + id + '/resolve', 'PUT', { action }),
+  resolveAdminLoanDispute: (id, action) =>
+    request('/admin/disputes/loans/' + id + '/resolve', 'PUT', { action }),
 };

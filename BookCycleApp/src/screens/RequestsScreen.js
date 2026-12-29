@@ -8,7 +8,12 @@ import Segmented from '../components/Segmented';
 import { api } from '../api/api';
 import { colors } from '../theme';
 
-const statusColor = { pending: colors.warning, accepted: colors.success, rejected: colors.danger };
+const statusColor = {
+  pending: colors.warning,
+  accepted: colors.success,
+  rejected: colors.danger,
+  disputed: colors.danger,
+};
 
 export default function RequestsScreen() {
   const [tab, setTab] = useState('received'); // 'received' | 'sent'
@@ -40,7 +45,32 @@ export default function RequestsScreen() {
     }
   }
 
+  function handleDispute(id) {
+    Alert.alert(
+      'Report Issue / Dispute',
+      'Are you sure you want to report an issue with this swap to the Admin Moderator?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Report to Admin',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await api.disputeRequest(id, 'Swap exchange issue reported by user');
+              Alert.alert('Reported', 'Your issue has been logged with the Admin Moderator for review.');
+              loadRequests();
+            } catch (e) {
+              Alert.alert('Error', e.message);
+            }
+          },
+        },
+      ]
+    );
+  }
+
   function renderItem({ item }) {
+    const isDisputed = item.status === 'disputed';
+
     return (
       <View style={styles.card}>
         <Text style={styles.book}>{item.bookTitle}</Text>
@@ -49,8 +79,8 @@ export default function RequestsScreen() {
         </Text>
         <Text style={styles.offer}>🔄 In return: {item.offeredBookTitle}</Text>
         {item.message ? <Text style={styles.message}>"{item.message}"</Text> : null}
-        <Text style={[styles.status, { color: statusColor[item.status] }]}>
-          {item.status.toUpperCase()}
+        <Text style={[styles.status, { color: statusColor[item.status] || colors.muted }]}>
+          {isDisputed ? '⚠️ DISPUTED (UNDER ADMIN REVIEW)' : item.status.toUpperCase()}
         </Text>
 
         {tab === 'received' && item.status === 'pending' ? (
@@ -63,6 +93,15 @@ export default function RequestsScreen() {
               style={styles.action}
             />
           </View>
+        ) : null}
+
+        {item.status === 'accepted' || (tab === 'sent' && item.status === 'pending') ? (
+          <Button
+            title="Report Issue / Dispute"
+            variant="outline"
+            onPress={() => handleDispute(item.id)}
+            style={{ marginTop: 10 }}
+          />
         ) : null}
       </View>
     );

@@ -16,6 +16,7 @@ const STATUS = {
   overdue: { text: 'OVERDUE', color: colors.danger },
   returned: { text: 'RETURNED', color: colors.muted },
   lost: { text: 'LOST', color: colors.danger },
+  disputed: { text: '⚠️ DISPUTED (UNDER ADMIN REVIEW)', color: colors.danger },
 };
 
 export default function LoansScreen() {
@@ -50,6 +51,29 @@ export default function LoansScreen() {
     } catch (e) {
       Alert.alert('Error', e.message);
     }
+  }
+
+  function handleDispute(id) {
+    Alert.alert(
+      'Report Issue / Dispute',
+      'Are you sure you want to report an issue with this loan to the Admin Moderator?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Report to Admin',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await api.disputeLoan(id, 'Loan non-receipt / agreement issue reported by user');
+              Alert.alert('Reported', 'Your issue has been logged with the Admin Moderator for review.');
+              loadLoans();
+            } catch (e) {
+              Alert.alert('Error', e.message);
+            }
+          },
+        },
+      ]
+    );
   }
 
   function renderItem({ item }) {
@@ -123,6 +147,15 @@ export default function LoansScreen() {
               />
             </View>
           )
+        ) : null}
+
+        {running || item.status === 'requested' ? (
+          <Button
+            title="Report Issue / Dispute"
+            variant="outline"
+            onPress={() => handleDispute(item.id)}
+            style={{ marginTop: 10 }}
+          />
         ) : null}
       </View>
     );

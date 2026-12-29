@@ -32,6 +32,7 @@ app.use('/api/requests', require('./routes/requests'));
 app.use('/api/wallet', require('./routes/wallet'));
 app.use('/api/loans', require('./routes/loans'));
 app.use('/api/wants', require('./routes/wants'));
+app.use('/api/admin', require('./routes/admin'));
 
 // '0.0.0.0' lets the emulator and real phones on the same Wi-Fi reach the server
 app.listen(PORT, '0.0.0.0', () => {

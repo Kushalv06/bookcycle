@@ -20,6 +20,7 @@ import ActivityScreen from '../screens/ActivityScreen';
 import WalletScreen from '../screens/WalletScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import WantListScreen from '../screens/WantListScreen';
+import AdminDisputesScreen from '../screens/AdminDisputesScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -76,6 +77,7 @@ export default function AppNavigator() {
           <Stack.Screen name="BookDetail" component={BookDetailScreen} options={{ title: 'Book Details' }} />
           <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: 'My Profile' }} />
           <Stack.Screen name="WantList" component={WantListScreen} options={{ title: 'My Want List' }} />
+          <Stack.Screen name="AdminDisputes" component={AdminDisputesScreen} options={{ title: 'Admin Dispute Panel' }} />
         </>
       ) : (
         <>

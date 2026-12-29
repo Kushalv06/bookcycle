@@ -185,4 +185,23 @@ router.put('/:id/received', (req, res) => {
   res.json(describe(db, loan));
 });
 
+// POST /api/loans/:id/dispute  -> report issue with loan
+router.post('/:id/dispute', (req, res) => {
+  const { reason } = req.body;
+  const db = load();
+  const loan = db.loans.find((l) => l.id === req.params.id);
+  if (!loan) return res.status(404).json({ message: 'Loan not found' });
+  if (loan.borrowerId !== req.user.id && loan.lenderId !== req.user.id) {
+    return res.status(403).json({ message: 'Unauthorized' });
+  }
+
+  loan.status = 'disputed';
+  loan.disputeReason = reason || 'Issue reported by user';
+  loan.disputedByUserId = req.user.id;
+  loan.disputedAt = new Date().toISOString();
+
+  save(db);
+  res.json(describe(db, loan));
+});
+
 module.exports = router;
