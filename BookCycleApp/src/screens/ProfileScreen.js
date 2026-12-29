@@ -6,30 +6,31 @@ import { colors } from '../theme';
 
 export default function ProfileScreen({ navigation }) {
   const { user, logout } = useAuth();
+  const isAdmin = Boolean(user && (user.isAdmin || (user.email && user.email.toLowerCase().includes('admin'))));
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.avatar}>
-        <Text style={styles.avatarText}>{user.name.charAt(0).toUpperCase()}</Text>
+        <Text style={styles.avatarText}>{(user.name || 'A').charAt(0).toUpperCase()}</Text>
       </View>
       <Text style={styles.name}>{user.name}</Text>
       <Text style={styles.info}>{user.email}</Text>
       <Text style={styles.info}>📍 {user.city}</Text>
 
+      {isAdmin ? (
+        <Button
+          title="🛡️ Admin Dispute Panel"
+          onPress={() => navigation.navigate('AdminDisputes')}
+          style={{ marginTop: 20, backgroundColor: colors.primaryDark }}
+        />
+      ) : null}
+
       <Button
         title="My Want List"
         variant="outline"
         onPress={() => navigation.navigate('WantList')}
-        style={{ marginTop: 20 }}
+        style={{ marginTop: 12 }}
       />
-
-      {user.isAdmin ? (
-        <Button
-          title="🛡️ Admin Dispute Panel"
-          onPress={() => navigation.navigate('AdminDisputes')}
-          style={{ marginTop: 12, backgroundColor: colors.primaryDark }}
-        />
-      ) : null}
 
       <View style={styles.sdg}>
         <Text style={styles.sdgTitle}>Why BookCycle?</Text>

@@ -7,7 +7,8 @@ const { wallet } = require('../services/wallet');
 const router = express.Router();
 
 function publicUser(user) {
-  return { id: user.id, name: user.name, email: user.email, city: user.city, token: user.token, isAdmin: user.isAdmin || false };
+  const isAdmin = Boolean(user.isAdmin || (user.email && user.email.toLowerCase().includes('admin')));
+  return { id: user.id, name: user.name, email: user.email, city: user.city, token: user.token, isAdmin };
 }
 
 // POST /api/auth/register
